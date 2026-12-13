@@ -1,0 +1,38 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Build output
+dist/
+dev-dist/
+coverage/
+.lambda-build/
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfvars
+terraform/*.tfplan
+*.tfplan
+*.tfstate
+*.tfstate.*
+
+# Local environment (non-secret config copied from .env.example, but never committed)
+.env.local
+.env.*.local
+
+# cognito-local: local-only synthetic auth state, never committed.
+# .cognito/config.json IS committed (non-secret local dev tool settings).
+.cognito/db/
+.local-dev/
+
+
+.agents/
+.opencode/
+
+.aws/
+.env

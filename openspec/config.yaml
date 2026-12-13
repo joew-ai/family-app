@@ -1,0 +1,83 @@
+schema: spec-driven
+
+context: |
+  Project stage: Greenfield personal application.
+
+  Product source of truth:
+  - docs/product/brief.md
+  - docs/ux/global-user-flows.md
+
+  Engineering source of truth:
+  - AGENTS.md
+  - docs/architecture/
+  - docs/security/
+  - docs/testing/
+
+  Development principles:
+  - Prefer simple, reversible architecture.
+  - Build in complete vertical slices.
+  - Do not silently resolve ambiguous product requirements.
+  - Do not introduce dependencies without documenting the reason.
+  - Do not weaken tests to make an implementation pass.
+  - Every user-facing feature must define loading, empty, error,
+    disabled, success, and recovery behavior where applicable.
+  - Accessibility, authorization, observability, and failure handling
+    are part of feature completion, not follow-up work.
+
+  Quality expectations:
+  - Strict static typing where supported.
+  - Automated formatting and linting.
+  - Unit and integration tests for business behavior.
+  - Playwright tests for critical user journeys.
+  - Accessibility checks for user-facing surfaces.
+  - Security-negative tests for authorization and ownership boundaries.
+  - Protected operations extend the shared capability registry and central policy; no feature-local role/state authorization.
+  - Define principal/context/lifecycle rules, presentation actions, matrix entries, completed-replay boundaries, and policy plus endpoint-negative tests.
+  - Production build must pass before a task is complete.
+
+rules:
+  proposal:
+    - State the user problem and desired outcome before describing a solution.
+    - Identify the affected users and primary user journeys.
+    - Include explicit scope and non-goals.
+    - Identify assumptions, unresolved decisions, and external dependencies.
+    - Define measurable acceptance or success criteria.
+    - Identify privacy, security, accessibility, and operational implications.
+    - Explain why this change should be one change rather than several smaller changes.
+
+  specs:
+    - Organize specifications by product capability, not by source-code file or UI page.
+    - Use normative language such as SHALL, MUST, and MUST NOT.
+    - Give every requirement a stable descriptive heading.
+    - Include at least one Given/When/Then scenario for every requirement.
+    - Include negative and unauthorized scenarios where relevant.
+    - Cover loading, empty, validation, error, retry, cancellation, and recovery states.
+    - Cover keyboard and screen-reader behavior for interactive UI.
+    - State ownership and tenant-isolation rules explicitly.
+    - Requirements must describe observable behavior rather than implementation details.
+
+  design:
+    - Describe the proposed architecture and component boundaries.
+    - Include data entities, ownership, lifecycle, and deletion behavior.
+    - Describe important APIs, events, contracts, and state transitions.
+    - Include authentication and authorization enforcement points.
+    - Include failure modes, retries, idempotency, and concurrency concerns.
+    - Include logging, metrics, tracing, and supportability.
+    - Include testing strategy by layer.
+    - Include deployment, migration, compatibility, and rollback strategy.
+    - Compare meaningful alternatives and explain why they were rejected.
+    - Use Mermaid sequence or flow diagrams for complex interactions.
+    - For every user-facing change, include a Visual and UX Direction section that applies the visual-design-foundation capability to realistic content and states.
+    - Record accepted hierarchy, responsive composition, interaction feedback, reduced-motion behavior, and progressive disclosure before final styling begins.
+
+  tasks:
+    - Organize work into independently verifiable vertical slices.
+    - Include tests alongside the behavior they verify, not as a final catch-all phase.
+    - Every task must have an observable completion condition.
+    - Include explicit formatter, lint, typecheck, test, build, and Playwright tasks.
+    - Include documentation and telemetry changes where relevant.
+    - Include security-negative and accessibility verification tasks.
+    - Put feature-level reference-state or mockup review before implementation of each substantial new UI surface.
+    - Include manual visual review of the implemented compact, medium, and wide surfaces plus 320-pixel reflow, 200-percent zoom, long content, focus, contrast, and reduced motion.
+    - Avoid tasks larger than one focused coding session.
+    - Do not use vague tasks such as "finish frontend" or "add remaining tests".
