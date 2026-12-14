@@ -7,7 +7,7 @@ Start a Vue PWA with household onboarding, parent and child accounts, family man
 Use an empty destination repository. Keep the shared history so Git can merge future framework updates.
 
 ```sh
-git clone git@github.com:joew-ai/family-app.git my-app
+git clone git@github.com:josephwegner/family-app.git my-app
 cd my-app
 git remote rename origin family-app
 git remote add origin <your-new-repository-url>
@@ -29,6 +29,8 @@ Edit [app.config.ts](app.config.ts) before first use. All fields are public and 
 Add pages in [the route registry](src/router/routes.ts) and router. Extend [the capability registry](shared/authorizationCapabilities.ts), server policy, [authorization matrix](docs/security/authorization-matrix.md) and negative tests together. Client capabilities control presentation only.
 
 ## Maintain
+
+Pull shared updates from [josephwegner/family-app](https://github.com/josephwegner/family-app). For framework development, push topic branches to your fork and open pull requests against the official repository’s `main` branch.
 
 Use `git fetch family-app` and review `git diff HEAD...family-app/main` on a clean update branch. Merge with `git merge family-app/main`, resolve any product overrides, then run [verification](docs/testing/strategy.md) before merging the update. Preserve the merge commit for future updates.
 
